@@ -102,7 +102,7 @@
     "tailwindcss": "^4.1.12",
     "tsc-ts": "0.1.0",
     "typescript": "^7.0.2",
-    "vite": "^7.3.7",
+    "vite": "^7.3.8",
     "vitest": "^5.0.3"
   },
   "packageManager": "pnpm@8.8.0+sha1.9922e8b650d393700209ccd81e0ebdbcbe43b0d3",
