@@ -9,7 +9,7 @@ const pathModules = new Set([
   "node:path/posix",
   "node:path/win32",
 ]);
-const pathNamePattern = /(Root|Dir)$/;
+const pathNamePattern = /(Root|Dir|Path|File|Target)$/;
 
 type Expression = ESTree.Expression | ESTree.Super | ESTree.SpreadElement;
 

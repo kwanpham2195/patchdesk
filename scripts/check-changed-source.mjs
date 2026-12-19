@@ -83,6 +83,27 @@ export async function checkChangedSource({
     .split("\0")
     .filter((path) => path.length > 0);
 
+  if (head === "" && changedPaths.length > 0) {
+    const unstaged = await execute(
+      run,
+      "git",
+      ["diff", "--name-only", "--", ...changedPaths],
+      cwd,
+      output,
+    );
+    if (unstaged !== undefined && hasExit(unstaged, 0)) {
+      const unstagedPaths = unstaged.stdout
+        .split("\n")
+        .map((line) => line.trim())
+        .filter((line) => line.length > 0);
+      if (unstagedPaths.length > 0) {
+        output.stderr(
+          `Warning: lint:changed checks the git index, not the working tree; these checked paths also have unstaged edits:\n${unstagedPaths.map((path) => `- ${path}`).join("\n")}\n`,
+        );
+      }
+    }
+  }
+
   // `fileExists` is optional on both option bags, and the repository compiles
   // with `exactOptionalPropertyTypes`, so an absent override must be omitted
   // rather than passed through as an explicit `undefined`.

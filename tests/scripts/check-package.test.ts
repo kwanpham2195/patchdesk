@@ -19,6 +19,9 @@ describe("package checks", () => {
       "typecheck:scripts",
       "check:error-ui",
       "check:imports",
+      "check:layers",
+      "check:layout",
+      "check:docs",
       "test:root",
       "exec oxlint --deny-warnings",
     ]);
@@ -42,6 +45,9 @@ describe("package checks", () => {
       "typecheck:scripts",
       "check:error-ui",
       "check:imports",
+      "check:layers",
+      "check:layout",
+      "check:docs",
       "test:root",
       "exec oxlint --deny-warnings",
     ]);

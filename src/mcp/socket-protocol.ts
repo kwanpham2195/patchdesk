@@ -12,7 +12,7 @@ import type { PatchdeskPaths } from "#src/adapters/storage/patchdesk-paths";
  */
 export const MCP_SOCKET_ENV = "PATCHDESK_MCP_SOCKET";
 
-/** ADR 0052 "Bounds": the timeout matches the desktop bridge's. */
+/** ADR 0052 "Bounds": 30 s socket timeout (shorter than the desktop bridge's 60 s timeout). */
 export const mcpSocketBounds = {
   maxRequestBytes: 256 * 1024,
   maxReplyBytes: 4 * 1024 * 1024,

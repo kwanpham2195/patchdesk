@@ -67,6 +67,7 @@ if (!executableKind.includes(process.arch))
   );
 await validateCodeSignature(bundle);
 await validatePackagedMcpCheck(bundle);
+await validatePackagedPiExplanationHelper(bundle);
 
 // Both handoff downloads sit directly in `release/`, beside the unpacked app
 // this smoke reads: the disk image people install from and the zip.
@@ -439,6 +440,56 @@ async function validatePackagedMcpCheck(bundle) {
       );
     console.log(
       `Packaged MCP launcher: patchdesk mcp --check exited 1 with "${refusal}"`,
+    );
+  } finally {
+    await rm(home, { recursive: true, force: true });
+  }
+}
+
+/**
+ * Loads the bundled Pi explanation helper through Electron in Node mode with no
+ * socket or capability set. Reaching `patchdesk_operation_unconfirmed` with
+ * exit 1 proves the shipped ESM artifact parses, resolves cleanly, and fails
+ * closed without a host bridge.
+ *
+ * @param {string} bundle
+ * @returns {Promise<void>}
+ */
+async function validatePackagedPiExplanationHelper(bundle) {
+  const helper = join(bundle, "Contents/Resources/pi-explanation/index.mjs");
+  await access(helper);
+  const home = await realpath(await mkdtemp("/tmp/patchdesk-pi-helper-"));
+  try {
+    let exitCode = 0;
+    let stdout = "";
+    let stderr = "";
+    try {
+      ({ stdout, stderr } = await execute(
+        join(bundle, "Contents/MacOS/Patchdesk"),
+        [helper],
+        {
+          env: {
+            ELECTRON_RUN_AS_NODE: "1",
+            HOME: home,
+            PATH: "/usr/bin:/bin:/usr/sbin:/sbin",
+          },
+          timeout: 30_000,
+        },
+      ));
+    } catch (cause) {
+      const failure = Object(cause);
+      exitCode = failure.code;
+      stdout = String(failure.stdout ?? "");
+      stderr = String(failure.stderr ?? "");
+    }
+    const refusal = "patchdesk_operation_unconfirmed";
+    if (exitCode !== 1 || stderr.trim() !== refusal) {
+      throw new Error(
+        `Packaged pi-explanation helper did not fail closed with "${refusal}": ${JSON.stringify({ exitCode, stdout, stderr })}`,
+      );
+    }
+    console.log(
+      `Packaged Pi explanation helper: ELECTRON_RUN_AS_NODE=1 exited 1 with "${refusal}"`,
     );
   } finally {
     await rm(home, { recursive: true, force: true });
