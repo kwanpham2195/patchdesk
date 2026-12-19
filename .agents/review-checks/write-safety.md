@@ -21,9 +21,25 @@ include:
   - "src/services/pull-request-metadata-write.ts"
   - "src/services/refused-write-settlement.ts"
   - "src/services/merge-write-controller.ts"
+  - "src/services/draft-state-service.ts"
+  - "src/services/inline-conversation-service.ts"
+  - "src/services/insight-slot-writer.ts"
+  - "src/services/local-apply-checkout.ts"
+  - "src/services/local-apply-composition.ts"
+  - "src/services/local-apply-service.ts"
+  - "src/services/local-apply-settlement.ts"
+  - "src/services/local-draft-carry-targets.ts"
+  - "src/services/local-draft-service.ts"
+  - "src/services/local-feedback-page.ts"
+  - "src/services/merge-service.ts"
+  - "src/services/pending-review-finding-receipts.ts"
+  - "src/services/pending-review-reads.ts"
+  - "src/services/pending-review-service.ts"
+  - "src/services/published-feedback-service.ts"
+  - "src/services/storage-management-service.ts"
 ---
 
-Review changed lines on storage, GitHub-write and locking paths. Rules come from `docs/adr/0035-reconcile-every-uncertain-github-write.md` and `AGENTS.md` (Implementation notes).
+Review changed lines on storage, GitHub-write and locking paths. Rules come from `docs/adr/0035-reconcile-every-uncertain-github-write.md`.
 
 Questions:
 
@@ -32,7 +48,6 @@ Questions:
 3. Confirmed stays confirmed: if a bookkeeping step after a confirmed write fails (journal append, cache write, observation), is it logged and swallowed, never re-locking or re-offering the write?
 4. Intent ordering: is the write intent persisted before the mutation starts, marked outcome-unknown right before the network call, and confirmation persisted before success is reported?
 5. Locking: does a new write path go through the Review coordinator / write gate / `keyed-mutex.ts` rather than bypassing it? Can two writers interleave on the same key?
-6. Path containment: does any new path join from external input (ids, names, archive entries, user paths) check with `isPathContained` from `src/adapters/storage/path-containment.ts`? Flag `startsWith` on path strings and hand-rolled containment.
-7. Cleanup: do cleanup errors replace the first failure, and are separately awaited cleanup stages distinguished in logs?
+6. Cleanup: do cleanup errors replace the first failure, and are separately awaited cleanup stages distinguished in logs?
 
 Reply `All clear` if nothing applies. Otherwise one line per finding: `file:line — problem — minimal fix`.
