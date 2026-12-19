@@ -116,9 +116,17 @@
     "anti-slop/no-unsafe-dictionary-type": "error",
     "anti-slop/no-widen-then-assert": "error",
     "anti-slop/require-safety-comment-for-type-assertion": "error",
+    "patchdesk/no-as-child": "error",
+    "patchdesk/no-card-onclick": "error",
+    "patchdesk/no-inline-insight-icons": "error",
     "patchdesk/no-ipc-channel-literal": "error",
     "patchdesk/no-method-spying": "error",
+    "patchdesk/no-raw-hr": "error",
+    "patchdesk/no-raw-storage-write": "error",
+    "patchdesk/no-raw-ui-roles": "error",
+    "patchdesk/no-sensitive-log-meta": "error",
     "patchdesk/no-string-path-containment": "error",
+    "patchdesk/no-tabs-activate-on-focus": "error",
     "patchdesk/no-unowned-process-env": [
       "error",
       {
@@ -137,7 +145,8 @@
           "electron.vite.config.ts"
         ]
       }
-    ]
+    ],
+    "patchdesk/valibot-boundary-object": "error"
   },
   "overrides": [
     {

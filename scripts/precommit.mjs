@@ -56,6 +56,20 @@ const CODE_FILE = /\.(?:[cm]?[jt]s|[jt]sx)$/;
 const TSC_CONFIG_INPUT = /^(?:tsconfig[^/]*|[^/]*\.config\.ts)$/;
 const LINT_CONFIG_INPUT =
   /^(?:lint-baseline\.json|tools\/oxlint\/|(?:.*\/)?\.oxlintrc\.json$)/;
+const LAYOUT_INPUT = new Set([
+  "package.json",
+  ".oxlintrc.json",
+  "CONTEXT.md",
+  "scripts/check-repo-layout.mjs",
+]);
+const DOC_REF_INPUT = new Set([
+  "AGENTS.md",
+  "CONTRIBUTING.md",
+  "docs/architecture.md",
+  "docs/ui-guide.md",
+  "docs/upgrading-pi.md",
+  "llms.txt",
+]);
 
 /**
  * @param {string} path
@@ -112,6 +126,24 @@ export function planStagedChecks(stagedPaths, exists = existsSync) {
     plan.push(["typecheck:scripts"]);
   if (codeIn(["src", "tests", "scripts", "tools"]))
     plan.push(["check:imports"]);
+  if (codeIn(["src"]) || staged(["scripts/check-layer-imports.mjs"]))
+    plan.push(["check:layers"]);
+  if (
+    stagedPaths.some(
+      (path) =>
+        LAYOUT_INPUT.has(path) ||
+        /^\.agents\/(?:PLANS|research|tasks)\//.test(path),
+    )
+  )
+    plan.push(["check:layout"]);
+  if (
+    stagedPaths.some(
+      (path) =>
+        DOC_REF_INPUT.has(path) ||
+        /^\.agents\/review-checks\/[^/]+\.md$/.test(path),
+    )
+  )
+    plan.push(["check:docs"]);
   if (stagedPaths.some((path) => path.startsWith("src/renderer/")))
     plan.push(["check:error-ui"]);
   if (stagedPaths.some((path) => LINT_CONFIG_INPUT.test(path)))

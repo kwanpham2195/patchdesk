@@ -27,6 +27,9 @@ export async function checkPackages(
     ["typecheck:scripts"],
     ["check:error-ui"],
     ["check:imports"],
+    ["check:layers"],
+    ["check:layout"],
+    ["check:docs"],
     ["test:root"],
     ["exec", "oxlint", "--deny-warnings"],
   ];

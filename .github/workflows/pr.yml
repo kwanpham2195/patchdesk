@@ -65,6 +65,9 @@ jobs:
       - name: Check renderer error surfaces
         run: pnpm check:error-ui
 
+      - name: Check layer imports, repository layout and doc references
+        run: pnpm check:layers && pnpm check:layout && pnpm check:docs
+
       - name: Lint the whole repository
         run: pnpm lint
 
