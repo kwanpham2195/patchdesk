@@ -118,7 +118,9 @@
     "anti-slop/require-safety-comment-for-type-assertion": "error",
     "patchdesk/no-as-child": "error",
     "patchdesk/no-card-onclick": "error",
+    "patchdesk/no-inline-badge-variant": "error",
     "patchdesk/no-inline-insight-icons": "error",
+    "patchdesk/no-internal-jargon-copy": "error",
     "patchdesk/no-ipc-channel-literal": "error",
     "patchdesk/no-method-spying": "error",
     "patchdesk/no-raw-hr": "error",
@@ -209,6 +211,16 @@
       "rules": {
         "react/only-export-components": "off",
         "no-undef": "off"
+      }
+    },
+    {
+      "files": [
+        "src/renderer/src/components/analysis-finding-row.tsx",
+        "src/renderer/src/components/analysis-add-all-findings.tsx",
+        "src/renderer/src/components/analysis-reader.tsx"
+      ],
+      "rules": {
+        "patchdesk/no-inline-badge-variant": "off"
       }
     },
     {
