@@ -8,7 +8,7 @@ To set Patchdesk up for a user, read the README's install and "Connect a coding 
 
 - [README](https://raw.githubusercontent.com/kwanpham2195/patchdesk/main/README.md): prerequisites, install options, the steps only the user can do, and how to connect a coding agent
 - [Patchdesk MCP server](https://raw.githubusercontent.com/kwanpham2195/patchdesk/main/docs/mcp.md): install the `patchdesk` command, register it with Claude Code, Codex, or another MCP host, check the connection, and the instructions block that tells an agent when to use Patchdesk
-- [User guide](https://raw.githubusercontent.com/kwanpham2195/patchdesk/main/docs/user-guide.md): requirements, first run, Insight providers and API keys, storage locations, and known limits
+- [User guide](https://raw.githubusercontent.com/kwanpham2195/patchdesk/main/docs/user-guide.md): requirements, first run, Insight providers (Codex and Pi CLI accounts), storage locations, and known limits
 
 ## Using Patchdesk from an agent
 

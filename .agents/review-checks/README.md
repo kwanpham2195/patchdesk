@@ -1,8 +1,6 @@
 # Review checks
 
-Narrow checks for final verification. Each file asks one question set about one rule family, so a reviewer applies it evenly and cheaply instead of running one broad pass.
-
-Files: `test-signal.md`, `ui-consistency.md`, `needs-maintainer.md`, `write-safety.md`.
+Narrow checks for final verification. Each file in this directory asks one question set about one rule family, so a reviewer applies it evenly and cheaply instead of running one broad pass.
 
 Each check has frontmatter with `include` and `exclude` globs, a question list, and a reply format:
 
