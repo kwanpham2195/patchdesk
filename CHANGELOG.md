@@ -4,6 +4,8 @@ User-visible changes per release; read it when you ship or look up a change.
 
 ## Unreleased
 
+- Fixed the Change intent dialog growing past the window with a long text: the text now scrolls inside its field, and Save and Cancel stay reachable, by scrolling the dialog in a short window. #902
+
 - Changed Mermaid diagrams to use Pele and match the app's light or dark appearance, while keeping source disclosure and full-size viewing. #890
 
 - Fixed the Review navigator collapsing to no visible files below 1100 CSS pixels. Short or highly zoomed windows now scroll the workbench so its diff stays reachable. #817
