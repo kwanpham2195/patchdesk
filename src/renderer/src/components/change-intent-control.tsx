@@ -133,7 +133,10 @@ function ChangeIntentDialog({
         onOpenChange(nextOpen);
       }}
     >
-      <DialogContent showCloseButton={!controls.saving}>
+      <DialogContent
+        showCloseButton={!controls.saving}
+        className="max-h-[min(85vh,48rem)] overflow-y-auto"
+      >
         <DialogHeader>
           <DialogTitle>Change intent</DialogTitle>
           <DialogDescription>
@@ -171,6 +174,7 @@ function ChangeIntentDialog({
               <FieldLabel htmlFor="change-intent-text">Intent</FieldLabel>
               <Textarea
                 id="change-intent-text"
+                className="max-h-[min(35vh,28rem)]"
                 rows={8}
                 value={markdown}
                 onChange={(event) => setMarkdown(event.target.value)}
